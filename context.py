@@ -64,7 +64,7 @@ def history(ch,cs,c,clean):
              repeated_later=sum(x.value==c.value for x in later),last_number=not later,
              higher_than_prior=sum(x.value<c.value for x in prior),
              last_turn_gap=i-b[-1] if b else 0,at_end=i>=len(ch)-2)
-    # A distant message that explicitly discusses money can be more useful than "OK".
+    # Find the latest seller message with a price or bargaining cue.
     relevant = [j for j in before if any(LEX[k].search(clean[j]) for k in
                                        ("rub","bargain","cost","ask_budget")) or re.search(r"\d",clean[j])]
     groups = {"seller":before[-3:],"earlier":before[:-3],"following":after[:3],

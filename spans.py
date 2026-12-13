@@ -1,4 +1,4 @@
-"""Extend, never replace, the old list of buyer spans."""
+"""Extract alternative price spans from buyer messages."""
 import re
 from model import Candidate
 

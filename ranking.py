@@ -69,7 +69,7 @@ def decision(entries,rule):
 
 
 def predict_price(entries,rules):
-    """Apply one vertical's rules without reading a target or a saved prediction."""
+    """Require the original rule to accept a price before applying the tuned rule."""
     if decision(entries,rules["old"])[0]=="NONE":
         return "NONE"
     return decision(entries,rules["selected"])[0]

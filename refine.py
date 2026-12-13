@@ -35,7 +35,7 @@ def adjust(entries,new,pnew):
     adjusted=entries.copy()
     for (c,kind,overlap,_),p in zip(new,pnew,strict=True):
         margin=p-.40
-        # A confident extension replaces its abbreviated version at the same location.
+        # Put high-scoring spans ahead of overlapping original candidates.
         if p>=.55 and overlap:
             margin=max(margin,max(entries[j][1] for j in overlap)+1e-6)
         adjusted.append((c,margin,kind))

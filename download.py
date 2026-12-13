@@ -1,4 +1,4 @@
-"""Fetch only the six files used by the local encoder. No remote model code."""
+"""Download the pinned RuBERT-tiny2 tokenizer and checkpoint."""
 from pathlib import Path
 import hashlib
 import shutil
